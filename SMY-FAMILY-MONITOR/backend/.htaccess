@@ -1,0 +1,10 @@
+# Sayt ildizi public/ papkasiga yo'naltirilmagan hosting uchun (masalan, public_html).
+# Barcha so'rovlar public/ ichiga yo'naltiriladi, shu sabab .env va kod tashqaridan ochilmaydi.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
