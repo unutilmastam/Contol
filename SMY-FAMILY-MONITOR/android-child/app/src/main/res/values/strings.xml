@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMY Family Monitor</string>
+    <string name="notification_channel">Kuzatuv holati</string>
+    <string name="notification_title">Ota-ona nazorati yoqilgan</string>
+    <string name="notification_text">Bu telefondagi ilovalardan foydalanish ma\'lumoti %1$s bilan bo\'lishiladi</string>
+
+    <string name="intro_title">Bu ota-ona nazorati ilovasi</string>
+    <string name="intro_body">Telefon ota-ona akkauntiga ulangandan keyin quyidagi ma\'lumotlar internet orqali ota-onaning serveriga muntazam yuboriladi, ilova yopiq bo\'lsa ham:</string>
+    <string name="intro_usage">Qaysi ilovalar qachon va qancha ishlatilgani, o\'rnatilgan ilovalar ro\'yxati</string>
+    <string name="intro_calls">Qo\'ng\'iroqlar: raqam, turi, vaqti va davomiyligi</string>
+    <string name="intro_sms">SMS: kim bilan va qachon. SMS matni o\'qilmaydi</string>
+    <string name="intro_device">Telefon modeli, Android versiyasi va ruxsatlar holati</string>
+    <string name="intro_choice">Har bir ruxsatni alohida berasiz va istalgan payt Android sozlamalarida o\'chira olasiz. Kuzatuv yoqilganda doimiy bildirishnoma ko\'rinib turadi.</string>
+    <string name="intro_agree">Tushundim va roziman</string>
+
+    <string name="pair_title">Telefonni ulash</string>
+    <string name="pair_body">Ota-ona panelida \"Ulash kodini olish\" tugmasini bosing va u yerda ko\'ringan manzil va kodni kiriting.</string>
+    <string name="pair_server">Server manzili</string>
+    <string name="pair_code">Ulash kodi</string>
+    <string name="pair_button">Ulash</string>
+    <string name="pair_busy">Ulanmoqda…</string>
+    <string name="pair_bad_url">Manzil noto\'g\'ri. Masalan: https://monitor.example.uz</string>
+
+    <string name="home_parent">Ota-ona: %1$s</string>
+    <string name="home_revoked">Ota-ona bu qurilmani uzgan. Ma\'lumot yig\'ilmayapti.</string>
+    <string name="home_expired">Ulanish muddati tugagan. Ma\'lumot yuborilmayapti, telefonni qayta ulang.</string>
+    <string name="home_repair">Qayta ulash</string>
+    <string name="home_last_sync">Oxirgi sinxronizatsiya: %1$s</string>
+    <string name="home_never">hali bo\'lmagan</string>
+    <string name="home_pending">Navbatda: %1$d ta yozuv</string>
+    <string name="home_error">Oxirgi xato: %1$s</string>
+    <string name="home_sync">Hozir sinxronlash</string>
+    <string name="home_syncing">Sinxronlanmoqda…</string>
+    <string name="home_permissions">Ruxsatlar</string>
+    <string name="home_grant">Ruxsat berish</string>
+    <string name="home_restricted">Android ruxsatni yoqishga yo\'l qo\'ymasa: Sozlamalar, Ilovalar, SMY Family Monitor, yuqoridagi uch nuqta, \"Cheklangan sozlamalarga ruxsat berish\".</string>
+    <string name="home_app_settings">Ilova sozlamalari</string>
+    <string name="home_battery">Ba\'zi telefonlar (Xiaomi, Samsung, Oppo va boshqalar) batareyani tejash uchun fondagi ishni to\'xtatadi. Sinxronizatsiya kechiksa, bu ilovani batareya cheklovidan chiqaring.</string>
+    <string name="home_battery_button">Batareya sozlamalari</string>
+    <string name="home_history">Sinxronizatsiya tarixi</string>
+    <string name="home_history_ok">Yuborildi: %1$d ta yozuv</string>
+    <string name="home_what">Nima yuboriladi</string>
+
+    <string name="module_usage">Ilovalardan foydalanish</string>
+    <string name="module_calls">Qo\'ng\'iroqlar</string>
+    <string name="module_messages">SMS ma\'lumotlari</string>
+    <string name="module_notifications">Bildirishnoma</string>
+    <string name="status_active">Ishlayapti</string>
+    <string name="status_permission">Ruxsat kerak</string>
+    <string name="status_unsupported">Qo\'llab-quvvatlanmaydi</string>
+    <string name="status_pending">Navbatda kutmoqda</string>
+    <string name="status_failed">Sinxronizatsiya xatosi</string>
+    <string name="status_offline">Aloqa yo\'q</string>
+    <string name="status_error">Xato</string>
+</resources>
