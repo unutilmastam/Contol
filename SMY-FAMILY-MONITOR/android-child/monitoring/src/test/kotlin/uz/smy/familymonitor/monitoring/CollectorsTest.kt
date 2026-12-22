@@ -82,8 +82,8 @@ class CollectorsTest {
     private fun allowUsage() = shadowOf(app.getSystemService(AppOpsManager::class.java))
         .setMode(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), app.packageName, AppOpsManager.MODE_ALLOWED)
 
-    private fun event(type: Int, at: Long, pkg: String) = shadowOf(app.getSystemService(UsageStatsManager::class.java))
-        .addEvent(EventBuilder.buildEvent().setEventType(type).setTimeStamp(at).setPackage(pkg).setClass("Main").build())
+    private fun event(type: Int, at: Long, pkg: String, cls: String = "Main") = shadowOf(app.getSystemService(UsageStatsManager::class.java))
+        .addEvent(EventBuilder.buildEvent().setEventType(type).setTimeStamp(at).setPackage(pkg).setClass(cls).build())
 
     private suspend fun queue(type: QueueType) = store.dao.queued(type, 1000).map { store.payload(it)!! }
 
@@ -124,6 +124,16 @@ class CollectorsTest {
         store.dao.clearQueue()
         UsageCollector(app, store) { noon + 120_000 }.collect()
         assertEquals(0, store.dao.queueSize())
+    }
+
+    @Test fun bootScreenIsNotCountedAsSettingsUsage() = runBlocking {
+        allowUsage()
+        event(Event.ACTIVITY_RESUMED, noon - 600_000, "com.android.settings", "com.android.settings.FallbackHome")
+        event(Event.ACTIVITY_PAUSED, noon - 500_000, "com.android.settings", "com.android.settings.FallbackHome")
+        event(Event.ACTIVITY_RESUMED, noon - 60_000, "com.android.settings", "com.android.settings.Settings")
+        event(Event.ACTIVITY_PAUSED, noon - 30_000, "com.android.settings", "com.android.settings.Settings")
+        UsageCollector(app, store) { noon }.collect()
+        assertEquals(30_000L, store.dao.dailySince("0000").single().totalMs)
     }
 
     @Test fun partialDayStaysPartialAndForgottenEventsDoNotShrinkIt() = runBlocking {

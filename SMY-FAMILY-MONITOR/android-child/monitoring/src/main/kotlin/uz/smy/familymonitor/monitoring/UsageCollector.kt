@@ -80,6 +80,8 @@ class UsageCollector(
         val event = UsageEvents.Event()
         while (events.getNextEvent(event)) {
             val type = TYPES[event.eventType] ?: continue
+            // Telefon yoqilayotganda Sozlamalar paketidagi vaqtinchalik bosh ekran; foydalanuvchi uni ochmagan
+            if (event.className?.endsWith(".FallbackHome") == true) continue
             result += UsageEvent(type, event.timeStamp, event.packageName.orEmpty(), event.className.orEmpty())
         }
         return result
