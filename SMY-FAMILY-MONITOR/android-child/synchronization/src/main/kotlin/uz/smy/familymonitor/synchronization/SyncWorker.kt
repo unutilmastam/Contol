@@ -26,12 +26,8 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         host.onSyncFinished(outcome)
         return when (outcome) {
             is SyncOutcome.Success -> Result.success()
-            is SyncOutcome.Offline -> {
-                // Tarmoq qaytishi bilan navbat 15 daqiqa kutmasdan yuboriladi
-                if (SyncScheduler.ONLINE in tags) return Result.retry()
-                SyncScheduler.syncWhenOnline(applicationContext)
-                Result.success()
-            }
+            // Navbat bazada; davriy ish keyingi oraliqda, tarmoqni kutayotgan ish esa ortib boruvchi pauza bilan qaytadi
+            is SyncOutcome.Offline -> if (SyncScheduler.ONLINE in tags) Result.retry() else Result.success()
             is SyncOutcome.Failed -> if (runAttemptCount < 4) Result.retry() else Result.failure()
             SyncOutcome.NotPaired, is SyncOutcome.Disconnected -> {
                 SyncScheduler.stop(applicationContext)

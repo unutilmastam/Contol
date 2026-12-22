@@ -56,6 +56,8 @@ class MonitorApp : Application(), SyncHost {
     }
 
     override fun onSyncFinished(outcome: SyncOutcome) {
+        // Tarmoq qaytishi bilan navbat 15 daqiqa kutmasdan yuboriladi
+        if (outcome is SyncOutcome.Offline) SyncScheduler.syncWhenOnline(this)
         scope.launch { refreshMonitoringState() }
     }
 }
